@@ -52,10 +52,6 @@ React and TypeScript render two small pages. Node runs the TypeScript server dir
 
 The esbuild integration in `build.mjs` bundles two React entry points with their CSS. The first build failed because esbuild tried to resolve the browser path `/inter.woff2` as a build input. The confusing part was that copying the font into the output directory alone could never resolve that error. The bundle step ran first. Marking that URL external preserved the browser path, and copying the font separately made it available at runtime. The fix was checked by rebuilding and opening both pages in Chromium.
 
-## AI use and verification
-
-ChatGPT with Codex generated the implementation, tests, documentation and captioned demo from the brief. The AI-assisted checks covered the twelve due dates, direct API calls, duplicate submissions, restart persistence and the customer lookup. The initial mobile table put stage and due date off-screen. After reviewing a 375-pixel browser capture, the layout was changed to stacked rows and checked again.
-
 ## Limits and time
 
 This is a local demo with fictional records. Anyone who can access the operations port can read and change orders. A typed name is attribution only. Before hosting, I would add staff authentication, restrict access to the operations service and rate-limit customer lookups. For a larger queue I would fetch history on demand and move filtering into SQL.
