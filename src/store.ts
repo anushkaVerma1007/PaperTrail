@@ -116,7 +116,10 @@ export function move(
       update.stage,
       input.actor,
       new Date().toISOString(),
-      update.holdReason,
+      // An imported hold has no earlier event preserving its reason.
+      order.stage === "ON_HOLD" && order.version === 0
+        ? order.holdReason
+        : update.holdReason,
     );
     db.exec("COMMIT");
   } catch (e) {

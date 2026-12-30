@@ -88,6 +88,14 @@ test("morning ranking includes held work and uses customer dates without changin
   );
   assert.equal(focus(rows)[8].status, "On track");
   assert.equal(focus([]).length, 0);
+  const forty = Array.from({ length: 40 }, (_, i) => ({
+    ...rows[0],
+    reference: "PT-" + (2040 - i),
+  }));
+  assert.deepEqual(
+    focus(forty).map((r) => r.reference),
+    Array.from({ length: 10 }, (_, i) => "PT-" + (2001 + i)),
+  );
 });
 test("hold and resume at every nonfinal step, then deliver exactly once", () => {
   const d = db();
@@ -130,6 +138,9 @@ test("legacy hold can resume without inventing a reason", () => {
   const d = db();
   move(d, "PT-1009", { ...advance, action: "resume" }, today);
   assert.equal(list(d, today)[8].stage, "DOCS_CHECKED");
+  assert.equal(list(d, today)[8].history[0].reason, null);
+  move(d, "PT-1004", { ...advance, action: "resume" }, today);
+  assert.equal(list(d, today)[3].history[0].reason, "Passport scan unreadable");
 });
 test("a failed history insert rolls back the order", () => {
   const d = db();
